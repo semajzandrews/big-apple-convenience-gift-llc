@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Big Apple Convenience &amp; Gift | Your Corner of Main Street, City of Orange NJ</title>
+<meta name="description" content="Big Apple Convenience & Gift at 303 Main St, City of Orange NJ. Snacks, cold drinks, gifts and everyday essentials, open 9 AM to 11 PM every day. Friendly bilingual service on the corner you already pass." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --base:#FBFAF7;
+    --ink:#1B1714;
+    --ink-soft:#5A524B;
+    --red:#E23B2E;
+    --red-deep:#B82A20;
+    --green:#2BB673;
+    --green-deep:#1E8E59;
+    --paper:#FFFFFF;
+    --line:#ECE6DD;
+    --shadow:0 18px 48px -22px rgba(27,23,20,.34);
+    --shadow-sm:0 8px 22px -14px rgba(27,23,20,.30);
+    --r:20px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Satoshi",system-ui,sans-serif;
+    background:var(--base);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Clash Display","Satoshi",sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{
+    font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--red);display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--red);border-radius:2px}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+
+  /* ===== NAV ===== */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
+    padding:16px 0;
+  }
+  header.nav.scrolled{background:rgba(251,250,247,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:10px 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .brand .apple{
+    width:38px;height:38px;border-radius:12px;background:var(--red);
+    display:grid;place-items:center;box-shadow:var(--shadow-sm);position:relative;flex-shrink:0;
+  }
+  .brand .apple svg{width:21px;height:21px}
+  .brand-name{display:flex;flex-direction:column;line-height:1.05}
+  .brand-name b{font-family:"Clash Display";font-weight:600;font-size:1.04rem;letter-spacing:-.02em}
+  .brand-name span{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .2s;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--red);transition:right .25s ease}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{right:0}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang-toggle{
+    display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;
+    padding:3px;font-weight:700;font-size:.74rem;box-shadow:var(--shadow-sm);
+  }
+  .lang-toggle button{
+    border:none;background:transparent;cursor:pointer;padding:5px 11px;border-radius:999px;
+    color:var(--ink-soft);font-family:inherit;font-weight:700;letter-spacing:.02em;transition:.2s;
+  }
+  .lang-toggle button.active{background:var(--ink);color:#fff}
+  .call-btn{
+    display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;
+    font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px;box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, background .2s ease;white-space:nowrap;
+  }
+  .call-btn:hover{transform:translateY(-2px);background:var(--red-deep)}
+  .call-btn svg{width:16px;height:16px}
+  .call-btn .num{display:inline}
+  .menu-toggle{display:none}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;padding:138px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);
+    border-radius:999px;padding:7px 15px 7px 11px;font-weight:700;font-size:.82rem;box-shadow:var(--shadow-sm);
+    margin-bottom:22px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(43,182,115,.55);animation:pulse 2.2s infinite}
+  .dot.closed{background:var(--red);animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,182,115,.5)}70%{box-shadow:0 0 0 9px rgba(43,182,115,0)}100%{box-shadow:0 0 0 0 rgba(43,182,115,0)}}
+  .hero h1{font-size:clamp(2.5rem,7.2vw,4.45rem);letter-spacing:-.025em}
+  .hero h1 .blk{display:block}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero p.lead{font-size:1.1rem;color:var(--ink-soft);max-width:30ch;margin:22px 0 30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;font-weight:700;
+    padding:14px 24px;border-radius:999px;font-size:.96rem;transition:transform .2s, background .2s;box-shadow:var(--shadow-sm);
+  }
+  .btn-primary:hover{transform:translateY(-2px);background:#000}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:14px 18px;border-radius:999px;
+    border:1.5px solid var(--ink);font-size:.96rem;transition:.2s;
+  }
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .hero-meta{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .hero-meta div b{font-family:"Clash Display";font-size:1.5rem;display:block;line-height:1}
+  .hero-meta div span{font-size:.78rem;color:var(--ink-soft);font-weight:600;letter-spacing:.02em}
+
+  .hero-art{position:relative}
+  .hero-photo{
+    border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;position:relative;
+    border:6px solid #fff;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+  .hero-badge{
+    position:absolute;left:-16px;bottom:26px;background:var(--green);color:#fff;border-radius:16px;
+    padding:14px 18px;box-shadow:var(--shadow);transform:rotate(-3deg);
+  }
+  .hero-badge b{font-family:"Clash Display";font-size:1.05rem;display:block;line-height:1.05}
+  .hero-badge span{font-size:.72rem;font-weight:600;opacity:.92}
+  .hero-sticker{
+    position:absolute;right:-10px;top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:11px 14px;box-shadow:var(--shadow-sm);transform:rotate(4deg);font-weight:700;font-size:.82rem;
+    display:flex;align-items:center;gap:8px;
+  }
+  .hero-sticker .em{font-size:1.1rem}
+
+  /* ===== MARQUEE ===== */
+  .strip{background:var(--ink);color:var(--base);overflow:hidden;padding:13px 0;border-top:3px solid var(--red)}
+  .marquee{display:flex;gap:0;width:max-content;animation:scroll 28s linear infinite}
+  .marquee span{font-family:"Clash Display";font-weight:500;font-size:1rem;letter-spacing:.02em;padding:0 26px;display:inline-flex;align-items:center;gap:26px;white-space:nowrap}
+  .marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee{animation:none}.dot{animation:none}}
+
+  /* ===== SECTIONS ===== */
+  section{padding:72px 0}
+  .sec-head{max-width:60ch}
+  .sec-head h2{font-size:clamp(1.9rem,4.6vw,3rem);margin:14px 0 0}
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:1.05rem;max-width:54ch}
+
+  /* ===== SIGNATURE: CATEGORY CHIPS + BENTO ===== */
+  .aisle{background:linear-gradient(180deg,var(--base),#fff 70%)}
+  .chips{display:flex;flex-wrap:wrap;gap:11px;margin:30px 0 26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:9px;background:var(--paper);border:1.5px solid var(--line);
+    border-radius:999px;padding:11px 18px;font-weight:700;font-size:.93rem;cursor:pointer;
+    transition:transform .18s ease, border-color .2s, background .2s, color .2s;color:var(--ink);
+    user-select:none;
+  }
+  .chip .ic{width:20px;height:20px;display:grid;place-items:center}
+  .chip .ic svg{width:19px;height:19px}
+  .chip:hover{transform:translateY(-2px)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip[aria-pressed="true"] .ic svg{stroke:#fff}
+  .chip[data-cat="all"][aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+  .chip[data-cat="gifts"][aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+  .chip[data-cat="drinks"][aria-pressed="true"]{background:var(--green-deep);border-color:var(--green-deep)}
+  .chip[data-cat="snacks"][aria-pressed="true"]{background:#E0962B;border-color:#E0962B}
+
+  .bento{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px;
+  }
+  .tile{
+    position:relative;border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,box-shadow .3s,filter .4s;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;
+  }
+  .tile.dim{opacity:.26;filter:saturate(.5);transform:scale(.985)}
+  .tile:not(.dim):hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .tile .bg{position:absolute;inset:0;z-index:0}
+  .tile .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(1.15) contrast(1.08)}
+  .tile .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,16,12,.05) 30%,rgba(20,16,12,.48))}
+  .tile .lbl{position:relative;z-index:2}
+  .tile .tag{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92;display:block;margin-bottom:5px}
+  .tile h3{font-size:1.18rem;color:#fff;letter-spacing:-.01em}
+  .tile.solid{color:var(--ink)}
+  .tile.solid .scrim{display:none}
+  .tile.solid h3{color:var(--ink)}
+  .tile.t-wide{grid-column:span 2;grid-row:span 2}
+  .tile.t-tall{grid-row:span 2}
+  .tile.t-snacks{background:linear-gradient(135deg,#F6C453,#E0962B);border:none}
+  .tile.t-snacks .tag,.tile.t-snacks h3{color:#fff}
+  /* brand-amber scrim keeps the quick-bite card's yellow identity over the photo */
+  .tile .scrim.scrim-snacks{background:linear-gradient(180deg,rgba(224,150,43,.32) 22%,rgba(42,29,5,.86)),linear-gradient(135deg,rgba(246,196,83,.42),rgba(224,150,43,.22))}
+  .tile.t-drinks{background:linear-gradient(135deg,#39C285,#1E8E59);border:none}
+  .tile.t-drinks .tag,.tile.t-drinks h3{color:#fff}
+  /* brand-green scrim keeps the cooler card's green identity over the photo */
+  .tile .scrim.scrim-drinks{background:linear-gradient(180deg,rgba(30,142,89,.34) 22%,rgba(6,49,29,.86)),linear-gradient(135deg,rgba(57,194,133,.4),rgba(30,142,89,.22))}
+  .tile.t-ess{background:linear-gradient(135deg,#FFFFFF,#F3EEE6);border:1px solid var(--line)}
+  .tile.t-ess .tag{color:var(--red)}
+  .tile .mini{position:relative;z-index:2;font-size:.82rem;font-weight:600;margin-top:4px}
+  .tile.solid .mini{color:var(--ink-soft)}
+
+  /* ===== AISLE OFFER ROW ===== */
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+  .offer{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-sm);transition:transform .25s, box-shadow .25s}
+  .offer:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .offer .oic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px}
+  .offer .oic svg{width:24px;height:24px}
+  .offer h3{font-size:1.18rem;margin-bottom:7px}
+  .offer p{font-size:.94rem;color:var(--ink-soft)}
+
+  /* ===== NEIGHBORHOOD / STORY ===== */
+  .story{background:var(--ink);color:var(--base);position:relative;overflow:hidden}
+  .story .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(226,59,46,.32),transparent 65%);top:-180px;right:-120px;pointer-events:none}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;position:relative;z-index:2}
+  .story h2{color:#fff;font-size:clamp(1.9rem,4.6vw,3.1rem)}
+  .story p{color:rgba(251,250,247,.74);margin-top:18px;font-size:1.06rem}
+  .story .pquote{font-family:"Clash Display";font-weight:500;font-size:1.22rem;color:#fff;line-height:1.35;margin-top:26px;padding-left:18px;border-left:3px solid var(--red)}
+  .story-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:430px}
+  .story-photos figure{border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+  .story-photos figure img{width:100%;height:100%;object-fit:cover}
+  .story-photos .a{grid-row:span 2}
+  .story-stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+  .story-stats b{font-family:"Clash Display";font-size:1.7rem;color:var(--green);display:block;line-height:1}
+  .story-stats span{font-size:.8rem;color:rgba(251,250,247,.66);font-weight:600}
+
+  /* ===== HOURS + MAP ===== */
+  .visit-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:stretch}
+  .hours-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow-sm)}
+  .hours-card h3{font-size:1.3rem;margin-bottom:4px}
+  .hours-card .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:18px}
+  .hours-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .hours-list li{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:11px;font-size:.95rem}
+  .hours-list li.today{background:rgba(43,182,115,.1);font-weight:700}
+  .hours-list li .day{font-weight:600}
+  .hours-list li.today .day{color:var(--green-deep)}
+  .hours-list li .t{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .hours-list li.today .t{color:var(--ink)}
+  .addr-line{display:flex;align-items:flex-start;gap:11px;margin-top:20px;font-size:.95rem;color:var(--ink-soft)}
+  .addr-line svg{width:18px;height:18px;flex-shrink:0;margin-top:3px;stroke:var(--red)}
+  .map-frame{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--shadow-sm);min-height:360px;border:1px solid var(--line)}
+  .map-frame iframe{width:100%;height:100%;min-height:360px;border:0;display:block;filter:none}
+  .map-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(226,59,46,.06),transparent 30%,rgba(27,23,20,.16));mix-blend-mode:multiply}
+
+  /* ===== CTA BAND ===== */
+  .cta-band{background:var(--red);color:#fff;border-radius:26px;padding:48px 40px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .cta-band::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.09);top:-130px;left:-80px}
+  .cta-band h2{font-size:clamp(1.8rem,4.4vw,2.7rem);color:#fff;position:relative}
+  .cta-band p{margin:14px auto 26px;max-width:46ch;color:rgba(255,255,255,.92);position:relative}
+  .cta-band .btn-white{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red-deep);font-weight:700;padding:15px 28px;border-radius:999px;font-size:1.02rem;position:relative;transition:transform .2s}
+  .cta-band .btn-white:hover{transform:translateY(-3px)}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:var(--base);padding:60px 0 26px;margin-top:6px}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:34px;border-bottom:1px solid rgba(251,250,247,.12)}
+  .foot-brand .brand{margin-bottom:16px}
+  .foot-brand .brand-name b{color:#fff}
+  .foot-brand .brand-name span{color:rgba(251,250,247,.6)}
+  .foot-brand p{color:rgba(251,250,247,.66);font-size:.94rem;max-width:34ch}
+  .foot-col h4{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:14px;font-weight:700}
+  .foot-col a,.foot-col p{display:block;color:rgba(251,250,247,.78);font-size:.95rem;margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:22px;flex-wrap:wrap}
+  .foot-bottom small{color:rgba(251,250,247,.5);font-size:.82rem}
+  .bysemaj{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:rgba(251,250,247,.7);font-weight:600;transition:.2s}
+  .bysemaj:hover{color:#fff}
+  .bysemaj .spark{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--red),var(--green));display:inline-block}
+
+  /* ===== MOBILE CALL FAB ===== */
+  .fab{
+    position:fixed;right:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;
+    background:var(--red);display:none;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(226,59,46,.6);
+  }
+  .fab svg{width:24px;height:24px;stroke:#fff}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-art{max-width:420px;margin:0 auto;width:100%}
+    .story-grid{grid-template-columns:1fr;gap:30px}
+    .visit-grid{grid-template-columns:1fr}
+    .offers{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr;gap:26px}
+  }
+  @media(max-width:760px){
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:min(82vw,320px);background:var(--base);flex-direction:column;
+      align-items:flex-start;justify-content:flex-start;gap:6px;padding:96px 28px 28px;box-shadow:-20px 0 60px -20px rgba(0,0,0,.3);
+      transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:55;
+    }
+    .nav-links.open{transform:none}
+    .nav-links a{font-size:1.1rem;padding:8px 0;width:100%;border-bottom:1px solid var(--line)}
+    .nav-links a::after{display:none}
+    .menu-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--paper);border-radius:12px;cursor:pointer}
+    .menu-toggle span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+    .menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:.3s}
+    .menu-toggle span::before{top:-6px}.menu-toggle span::after{top:6px}
+    .menu-toggle.open span{background:transparent}
+    .menu-toggle.open span::before{top:0;transform:rotate(45deg)}
+    .menu-toggle.open span::after{top:0;transform:rotate(-45deg)}
+    .call-btn .num{display:none}
+    .call-btn{padding:10px;width:44px;height:44px;justify-content:center;border-radius:13px}
+    .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .tile.t-wide{grid-column:span 2;grid-row:span 1}
+    .story-photos{height:340px}
+    .fab{display:flex}
+  }
+  @media(max-width:400px){
+    .wrap{padding:0 16px}
+    .hero{padding:120px 0 44px}
+    .hero-meta{gap:18px}
+    .cta-band{padding:38px 22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Big Apple Convenience and Gift, home">
+      <span class="apple" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 6c.4-2 1.8-3.4 3.6-3.6.2 1.9-1 3.4-3.6 3.6Z" fill="#fff"/><path d="M12 6.6c-1.6-1.2-3.6-1.3-5 .1C5.2 8.6 5.4 12.6 7 16c.9 1.9 2 3.6 3.3 3.6.8 0 1.1-.5 1.7-.5s.9.5 1.7.5c1.3 0 2.4-1.7 3.3-3.6 1.6-3.4 1.8-7.4 0-9.3-1.4-1.4-3.4-1.3-5-.1Z" fill="#fff"/></svg>
+      </span>
+      <span class="brand-name"><b>Big Apple</b><span>Convenience &amp; Gift</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#aisles" data-en="The Aisles" data-es="Los Pasillos">The Aisles</a>
+      <a href="#offer" data-en="What We Carry" data-es="Lo Que Llevamos">What We Carry</a>
+      <a href="#story" data-en="The Corner" data-es="La Esquina">The Corner</a>
+      <a href="#visit" data-en="Visit" data-es="Visítanos">Visit</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button data-set="en" class="active" aria-pressed="true">EN</button>
+        <button data-set="es" aria-pressed="false">ES</button>
+      </div>
+      <a href="tel:+12019934655" class="call-btn" aria-label="Call Big Apple Convenience at (201) 993-4655">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span class="num">(201) 993-4655</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="dot" id="statusDot"></span><span id="statusText">Open now</span>
+        </div>
+        <h1 data-en-html="<span class='blk'>Your corner</span><span class='blk'>of <em>Main Street</em>.</span>" data-es-html="<span class='blk'>Tu esquina</span><span class='blk'>de <em>Main Street</em>.</span>">
+          <span class="blk">Your corner</span><span class="blk">of <em>Main Street</em>.</span>
+        </h1>
+        <p class="lead" data-en="Snacks, cold drinks, gifts and the everyday things you forgot. Right here at 303 Main, open early and open late, every single day." data-es="Snacks, bebidas frías, regalos y todo lo que se te olvidó. Aquí en 303 Main, abierto temprano y hasta tarde, todos los días.">Snacks, cold drinks, gifts and the everyday things you forgot. Right here at 303 Main, open early and open late, every single day.</p>
+        <div class="hero-cta">
+          <a href="#aisles" class="btn-primary" data-en="See the aisles" data-es="Ver los pasillos">See the aisles
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#visit" class="btn-ghost" data-en="Get directions" data-es="Cómo llegar">Get directions</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>9 AM</b><span data-en="opens daily" data-es="abre a diario">opens daily</span></div>
+          <div><b>11 PM</b><span data-en="closes daily" data-es="cierra a diario">closes daily</span></div>
+          <div><b>7 days</b><span data-en="a week, no exceptions" data-es="a la semana, sin excepción">a week, no exceptions</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="hero-photo">
+          <img src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bright, well-stocked corner store aisle with fresh produce and clearly marked deals." loading="eager" />
+        </div>
+        <div class="hero-badge">
+          <b data-en="Open 9 to 11" data-es="Abierto 9 a 11">Open 9 to 11</b>
+          <span data-en="every day of the week" data-es="todos los días">every day of the week</span>
+        </div>
+        <div class="hero-sticker"><span class="em">👋</span><span data-en="Se habla español" data-es="We speak English too">Se habla español</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="strip" aria-hidden="true">
+    <div class="marquee" id="marquee">
+      <span>Cold drinks</span><span>Fresh snacks</span><span>Gift cards</span><span>Phone chargers</span><span>Candy &amp; gum</span><span>Lottery</span><span>Household basics</span><span>Greeting cards</span>
+      <span>Cold drinks</span><span>Fresh snacks</span><span>Gift cards</span><span>Phone chargers</span><span>Candy &amp; gum</span><span>Lottery</span><span>Household basics</span><span>Greeting cards</span>
+    </div>
+  </div>
+
+  <!-- SIGNATURE: CATEGORY CHIPS + BENTO -->
+  <section class="aisle" id="aisles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-en="Grab and go" data-es="Toma y listo">Grab and go</span>
+        <h2 data-en="Tap a shelf, find your run." data-es="Toca un estante, arma tu mandado.">Tap a shelf, find your run.</h2>
+        <p data-en="Pick a category and watch the shelf light up. Everything below is the kind of thing you actually run in for. No big-box maze, just the corner you already pass." data-es="Elige una categoría y mira cómo se enciende el estante. Todo lo de abajo es lo que de verdad vienes a buscar. Sin laberintos, solo la esquina que ya pasas.">Pick a category and watch the shelf light up. Everything below is the kind of thing you actually run in for. No big-box maze, just the corner you already pass.</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter the shelf by category">
+        <button class="chip" data-cat="all" aria-pressed="true">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1714" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span data-en="Everything" data-es="Todo">Everything</span>
+        </button>
+        <button class="chip" data-cat="snacks" aria-pressed="false">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1714" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4-4 12 12-4 4z"/><path d="M9 9l1 1M12 12l1 1M15 15l1 1"/></svg></span>
+          <span data-en="Snacks" data-es="Snacks">Snacks</span>
+        </button>
+        <button class="chip" data-cat="drinks" aria-pressed="false">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1714" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v6M9 21h6"/></svg></span>
+          <span data-en="Drinks" data-es="Bebidas">Drinks</span>
+        </button>
+        <button class="chip" data-cat="gifts" aria-pressed="false">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1714" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8C9 8 8 3 12 5c4-2 3 3 0 3z"/></svg></span>
+          <span data-en="Gifts" data-es="Regalos">Gifts</span>
+        </button>
+        <button class="chip" data-cat="essentials" aria-pressed="false">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1714" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M5 6l1 14h12l1-14M9 10v6M15 10v6"/></svg></span>
+          <span data-en="Essentials" data-es="Esenciales">Essentials</span>
+        </button>
+      </div>
+
+      <div class="bento" id="bento">
+        <article class="tile t-wide" data-cat="snacks">
+          <div class="bg"><img src="https://images.pexels.com/photos/1005638/pexels-photo-1005638.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A long, fully stocked store aisle with a basket of snacks and pantry goods." loading="lazy" /></div>
+          <div class="scrim"></div>
+          <div class="lbl"><span class="tag" data-en="Snacks" data-es="Snacks">Snacks</span><h3 data-en="The munchies wall" data-es="La pared de antojos">The munchies wall</h3><p class="mini" data-en="Chips, candy, grinders, gum and a whole shelf of the good stuff." data-es="Papas, dulces, grinders, chicles y todo lo bueno.">Chips, candy, grinders, gum and a whole shelf of the good stuff.</p></div>
+        </article>
+
+        <article class="tile t-tall t-drinks" data-cat="drinks">
+          <div class="bg"><img src="https://images.pexels.com/photos/2983100/pexels-photo-2983100.jpeg?auto=compress&cs=tinysrgb&w=700" alt="An ice-cold glass bottle of soda fresh from the cooler." loading="lazy" /></div>
+          <div class="scrim scrim-drinks"></div>
+          <div class="lbl"><span class="tag" data-en="Drinks" data-es="Bebidas">Drinks</span><h3 data-en="Ice-cold cooler" data-es="Nevera bien fría">Ice-cold cooler</h3><p class="mini" data-en="Soda, water, juice, energy and an icy Malta when you need it." data-es="Refrescos, agua, jugo, energía y una Malta bien fría.">Soda, water, juice, energy and an icy Malta when you need it.</p></div>
+        </article>
+
+        <article class="tile t-snacks" data-cat="snacks">
+          <div class="bg"><img src="https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A loaded burger stacked high on a wood board, ready to grab and go." loading="lazy" /></div>
+          <div class="scrim scrim-snacks"></div>
+          <div class="lbl"><span class="tag" data-en="Quick bite" data-es="Bocado rápido">Quick bite</span><h3 data-en="Grab and go" data-es="Toma y listo">Grab and go</h3></div>
+        </article>
+
+        <article class="tile" data-cat="gifts">
+          <div class="bg"><img src="https://images.pexels.com/photos/5872361/pexels-photo-5872361.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A row of bright red gift bags ready for last-minute presents." loading="lazy" /></div>
+          <div class="scrim"></div>
+          <div class="lbl"><span class="tag" data-en="Gifts" data-es="Regalos">Gifts</span><h3 data-en="Last-minute saves" data-es="Salvavidas de último minuto">Last-minute saves</h3></div>
+        </article>
+
+        <article class="tile" data-cat="gifts">
+          <div class="bg"><img src="https://images.pexels.com/photos/5872364/pexels-photo-5872364.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A wrapped gift box tied with a red ribbon beside a gift bag." loading="lazy" /></div>
+          <div class="scrim"></div>
+          <div class="lbl"><span class="tag" data-en="Gifts" data-es="Regalos">Gifts</span><h3 data-en="Cards &amp; wrap" data-es="Tarjetas y envoltura">Cards &amp; wrap</h3></div>
+        </article>
+
+        <article class="tile t-ess solid" data-cat="essentials">
+          <div class="lbl"><span class="tag" data-en="Essentials" data-es="Esenciales">Essentials</span><h3 data-en="The forgot-it shelf" data-es="El estante del olvido">The forgot-it shelf</h3><p class="mini" data-en="Chargers, batteries, paper goods, soap and the small stuff that saves your night." data-es="Cargadores, pilas, papel, jabón y lo pequeño que salva tu noche.">Chargers, batteries, paper goods, soap and the small stuff that saves your night.</p></div>
+        </article>
+
+        <article class="tile" data-cat="essentials">
+          <div class="bg"><img src="https://images.pexels.com/photos/4199524/pexels-photo-4199524.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A customer paying quickly by tapping a phone at the checkout terminal." loading="lazy" /></div>
+          <div class="scrim"></div>
+          <div class="lbl"><span class="tag" data-en="Checkout" data-es="Pago">Checkout</span><h3 data-en="Tap and you're out" data-es="Pagas y te vas">Tap and you're out</h3></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE CARRY -->
+  <section id="offer">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-en="What we carry" data-es="Lo que llevamos">What we carry</span>
+        <h2 data-en="Stocked for the run you forgot to plan." data-es="Surtido para el mandado que olvidaste planear.">Stocked for the run you forgot to plan.</h2>
+      </div>
+      <div class="offers">
+        <div class="offer reveal">
+          <div class="oic" style="background:rgba(226,59,46,.12)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E23B2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v6M9 21h6"/></svg>
+          </div>
+          <h3 data-en="The cold case" data-es="La nevera">The cold case</h3>
+          <p data-en="A cooler kept full of soda, water, juice, energy drinks and a few favorites you only find on this block." data-es="Una nevera siempre llena de refrescos, agua, jugos, bebidas energéticas y unos favoritos que solo encuentras en esta cuadra.">A cooler kept full of soda, water, juice, energy drinks and a few favorites you only find on this block.</p>
+        </div>
+        <div class="offer reveal">
+          <div class="oic" style="background:rgba(43,182,115,.13)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1E8E59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8C9 8 8 3 12 5c4-2 3 3 0 3z"/></svg>
+          </div>
+          <h3 data-en="Gifts in a pinch" data-es="Regalos al apuro">Gifts in a pinch</h3>
+          <p data-en="Forgot a card, a bag or a little something? We keep wrap, greeting cards and small gifts up front so you are never empty-handed." data-es="Olvidaste una tarjeta, una bolsa o un detalle. Tenemos envoltura, tarjetas y pequeños regalos al frente para que nunca llegues con las manos vacías.">Forgot a card, a bag or a little something? We keep wrap, greeting cards and small gifts up front so you are never empty-handed.</p>
+        </div>
+        <div class="offer reveal">
+          <div class="oic" style="background:rgba(224,150,43,.16)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#C77E1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M5 6l1 14h12l1-14M9 10v6M15 10v6"/></svg>
+          </div>
+          <h3 data-en="Everyday essentials" data-es="Esenciales del día">Everyday essentials</h3>
+          <p data-en="Chargers, batteries, paper goods, household basics and the small things that turn a long walk home into a quick one." data-es="Cargadores, pilas, papel, básicos del hogar y las pequeñas cosas que convierten una larga caminata en una rápida.">Chargers, batteries, paper goods, household basics and the small things that turn a long walk home into a quick one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="wrap story-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:#FF7A6E" data-en="On the corner" data-es="En la esquina">On the corner</span>
+        <h2 data-en="A friendly face, a fair price, and the lights stay on late." data-es="Una cara amiga, un precio justo, y las luces siguen encendidas.">A friendly face, a fair price, and the lights stay on late.</h2>
+        <p data-en="Big Apple sits right on Main Street in City of Orange, the kind of shop that knows your usual before you reach the counter. Staff switch between English and Spanish without missing a beat, and the door is open from morning until late at night." data-es="Big Apple está justo en Main Street en City of Orange, la tienda que sabe tu pedido de siempre antes de que llegues al mostrador. El personal cambia entre inglés y español sin pausa, y la puerta está abierta desde la mañana hasta la noche.">Big Apple sits right on Main Street in City of Orange, the kind of shop that knows your usual before you reach the counter. Staff switch between English and Spanish without missing a beat, and the door is open from morning until late at night.</p>
+        <p class="pquote" data-en="Good snacks, good service, good vibes. The block looks out for this corner, and the corner looks out right back." data-es="Buenos snacks, buen servicio, buena vibra. La cuadra cuida esta esquina, y la esquina cuida a la cuadra.">Good snacks, good service, good vibes. The block looks out for this corner, and the corner looks out right back.</p>
+        <div class="story-stats">
+          <div><b>15 hrs</b><span data-en="open every single day" data-es="abierto cada día">open every single day</span></div>
+          <div><b>2</b><span data-en="languages at the counter" data-es="idiomas en el mostrador">languages at the counter</span></div>
+          <div><b>1</b><span data-en="corner the block trusts" data-es="esquina de confianza">corner the block trusts</span></div>
+        </div>
+      </div>
+      <div class="story-photos reveal">
+        <figure class="a"><img src="https://images.pexels.com/photos/2701570/pexels-photo-2701570.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A young woman in City of Orange relaxing with headphones, snack in hand, good vibes." loading="lazy" /></figure>
+        <figure><img src="https://images.pexels.com/photos/4350052/pexels-photo-4350052.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Two friendly shopkeepers smiling together behind the counter." loading="lazy" /></figure>
+        <figure><img src="https://images.pexels.com/photos/1267697/pexels-photo-1267697.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Neighbors gathered and laughing together near the corner." loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-en="Find us" data-es="Encuéntranos">Find us</span>
+        <h2 data-en="Right at 303 Main. Hard to miss." data-es="Justo en 303 Main. Difícil de perder.">Right at 303 Main. Hard to miss.</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="hours-card reveal">
+          <h3 data-en="Hours" data-es="Horario">Hours</h3>
+          <p class="sub" data-en="Same hours, seven days a week." data-es="El mismo horario, siete días a la semana.">Same hours, seven days a week.</p>
+          <ul class="hours-list" id="hoursList"></ul>
+          <div class="addr-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>303 Main St, City of Orange, NJ 07050</span>
+          </div>
+          <div class="addr-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <a href="tel:+12019934655" style="color:var(--red);font-weight:700">(201) 993-4655</a>
+          </div>
+          <a href="https://www.google.com/maps?q=40.772537,-74.229778" target="_blank" rel="noopener" class="btn-primary" style="margin-top:20px;width:100%;justify-content:center" data-en="Open in Maps" data-es="Abrir en Maps">Open in Maps
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <div class="map-frame reveal">
+          <iframe
+            title="Big Apple Convenience and Gift location, 303 Main St, City of Orange, NJ 07050"
+            src="https://www.google.com/maps?q=40.772537,-74.229778&z=16&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div style="margin-top:34px" class="reveal">
+        <div class="cta-band">
+          <h2 data-en="On your way home tonight?" data-es="¿De camino a casa esta noche?">On your way home tonight?</h2>
+          <p data-en="Pull up to the corner. Cold drinks, a snack run, a quick gift, whatever you forgot. We are open until 11 PM." data-es="Pásate por la esquina. Bebidas frías, un snack, un regalo rápido, lo que se te olvidó. Abrimos hasta las 11 PM.">Pull up to the corner. Cold drinks, a snack run, a quick gift, whatever you forgot. We are open until 11 PM.</p>
+          <a href="tel:+12019934655" class="btn-white" data-en="Call the store" data-es="Llama a la tienda">Call the store
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B82A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand" aria-label="Big Apple Convenience and Gift">
+          <span class="apple" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 6c.4-2 1.8-3.4 3.6-3.6.2 1.9-1 3.4-3.6 3.6Z" fill="#fff"/><path d="M12 6.6c-1.6-1.2-3.6-1.3-5 .1C5.2 8.6 5.4 12.6 7 16c.9 1.9 2 3.6 3.3 3.6.8 0 1.1-.5 1.7-.5s.9.5 1.7.5c1.3 0 2.4-1.7 3.3-3.6 1.6-3.4 1.8-7.4 0-9.3-1.4-1.4-3.4-1.3-5-.1Z" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name"><b>Big Apple</b><span>Convenience &amp; Gift</span></span>
+        </a>
+        <p data-en="Your corner of Main Street in City of Orange. Snacks, drinks, gifts and essentials, open early and late, every day." data-es="Tu esquina de Main Street en City of Orange. Snacks, bebidas, regalos y esenciales, abierto temprano y tarde, todos los días.">Your corner of Main Street in City of Orange. Snacks, drinks, gifts and essentials, open early and late, every day.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-en="Visit" data-es="Visita">Visit</h4>
+        <p>303 Main St<br>City of Orange, NJ 07050</p>
+        <a href="https://www.google.com/maps?q=40.772537,-74.229778" target="_blank" rel="noopener" data-en="Get directions" data-es="Cómo llegar">Get directions</a>
+        <a href="https://www.instagram.com/bigappleconvenience_7/" target="_blank" rel="noopener">@bigappleconvenience_7</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-en="Hours &amp; Call" data-es="Horario y Llamada">Hours &amp; Call</h4>
+        <p data-en="Every day, 9 AM to 11 PM" data-es="Todos los días, 9 AM a 11 PM">Every day, 9 AM to 11 PM</p>
+        <a href="tel:+12019934655">(201) 993-4655</a>
+        <a href="#aisles" data-en="Browse the aisles" data-es="Ver los pasillos">Browse the aisles</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <small data-en="© 2026 Big Apple Convenience &amp; Gift LLC. All rights reserved." data-es="© 2026 Big Apple Convenience &amp; Gift LLC. Todos los derechos reservados.">© 2026 Big Apple Convenience &amp; Gift LLC. All rights reserved.</small>
+      <a href="https://bysemaj.com" target="_blank" rel="noopener" class="bysemaj"><span class="spark" aria-hidden="true"></span>built by bysemaj.com</a>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+12019934655" class="fab" aria-label="Call Big Apple Convenience at (201) 993-4655">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- NAV scroll state ---- */
+  var nav=document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY>20); }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---- Mobile menu ---- */
+  var mt=document.getElementById('menuToggle'), nl=document.getElementById('navLinks');
+  mt.addEventListener('click',function(){
+    var open=nl.classList.toggle('open');
+    mt.classList.toggle('open',open);
+    mt.setAttribute('aria-expanded',open?'true':'false');
+    mt.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    nl.classList.remove('open');mt.classList.remove('open');mt.setAttribute('aria-expanded','false');
+  });});
+
+  /* ---- Hours data (24h internal, displayed 12h). Open 9 AM to 11 PM every day. ---- */
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var DAYS_ES=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  var OPEN=9, CLOSE=23; // every day
+  function fmt12(h){ var ap=h>=12?'PM':'AM'; var hh=h%12; if(hh===0)hh=12; return hh+' '+ap; }
+
+  /* America/New_York current time */
+  function nyNow(){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value;});
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var hr=parseInt(o.hour,10); if(hr===24)hr=0;
+    return {dow:map[o.weekday], hour:hr, min:parseInt(o.minute,10)};
+  }
+
+  /* ---- Status pill ---- */
+  function updateStatus(){
+    var n=nyNow(); var mins=n.hour*60+n.min; var openM=OPEN*60, closeM=CLOSE*60;
+    var isOpen=mins>=openM && mins<closeM;
+    var dot=document.getElementById('statusDot'), txt=document.getElementById('statusText');
+    var es=document.documentElement.getAttribute('data-lang')==='es';
+    if(isOpen){
+      dot.classList.remove('closed');
+      var toClose=closeM-mins;
+      if(toClose<=60){ txt.textContent= es? ('Abierto, cierra en '+toClose+' min') : ('Open now, closing in '+toClose+' min'); }
+      else { txt.textContent= es? 'Abierto ahora' : 'Open now'; }
+    } else {
+      dot.classList.add('closed');
+      txt.textContent= es ? ('Cerrado, abre a las '+fmt12(OPEN)) : ('Closed, opens at '+fmt12(OPEN));
+    }
+  }
+
+  /* ---- Hours list ---- */
+  function buildHours(){
+    var es=document.documentElement.getAttribute('data-lang')==='es';
+    var today=nyNow().dow;
+    var ul=document.getElementById('hoursList'); ul.innerHTML='';
+    for(var i=0;i<7;i++){
+      var li=document.createElement('li');
+      if(i===today)li.className='today';
+      var name=(es?DAYS_ES:DAYS)[i];
+      var tag=(i===today)?(es?' · Hoy':' · Today'):'';
+      li.innerHTML='<span class="day">'+name+tag+'</span><span class="t">'+fmt12(OPEN)+' – '+fmt12(CLOSE)+'</span>';
+      ul.appendChild(li);
+    }
+  }
+
+  /* ---- Signature: category chip filter on the bento ---- */
+  var chips=document.querySelectorAll('.chip');
+  var tiles=document.querySelectorAll('#bento .tile');
+  function filter(cat){
+    tiles.forEach(function(t){
+      var match=(cat==='all')||(t.getAttribute('data-cat')===cat);
+      t.classList.toggle('dim',!match);
+    });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      filter(c.getAttribute('data-cat'));
+    });
+  });
+
+  /* ---- Language toggle (vetted EN/ES, no machine translation) ---- */
+  var langBtns=document.querySelectorAll('.lang-toggle button');
+  function setLang(lang){
+    document.documentElement.setAttribute('data-lang',lang);
+    document.documentElement.setAttribute('lang',lang);
+    langBtns.forEach(function(b){
+      var on=b.getAttribute('data-set')===lang;
+      b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang); if(v!==null)el.textContent=v;
+    });
+    document.querySelectorAll('[data-en-html]').forEach(function(el){
+      var v=el.getAttribute('data-'+lang+'-html'); if(v!==null)el.innerHTML=v;
+    });
+    buildHours(); updateStatus();
+  }
+  langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set'));});});
+
+  /* ---- Reveal on scroll ---- */
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  /* ---- init ---- */
+  buildHours(); updateStatus(); setInterval(updateStatus,30000);
+})();
+</script>
+</body>
+</html>
